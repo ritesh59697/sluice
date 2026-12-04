@@ -1,0 +1,60 @@
+{
+  "_comment": "Narration follows docs/video-script.md. 'voice' is spoken by macOS say (spelled for speech), 'caption' is burned in. Edit here, then run ./render.sh.",
+  "scenes": [
+    {
+      "id": "title",
+      "voice": "Sluice. One client sign-off pays the whole subcontract chain on time, and no firm sees anyone else's contract.",
+      "caption": ""
+    },
+    {
+      "id": "landing",
+      "voice": "Everything you'll see next is the real app, running on five Canton nodes on this laptop.",
+      "caption": "The real app, on a live 5-node Canton network"
+    },
+    {
+      "id": "rules",
+      "voice": "In India, payment terms to a registered micro or small supplier can't pass 45 days from accepting its work. Pay late, and compound interest runs. Still unpaid on 31 March, and the buyer loses that year's tax deduction.",
+      "caption": "Indian law: pay a small supplier within 45 days of accepting its work"
+    },
+    {
+      "id": "panes",
+      "voice": "IT work is delivered in chains. A US retailer pays an Indian IT firm, which pays a small agency, which pays Priya, a freelance developer. Each pane is one firm, reading only from its own Canton node.",
+      "caption": "Four firms in one chain, each reading only its own Canton node"
+    },
+    {
+      "id": "priya",
+      "voice": "Priya sees her 3.5 lakh rupee contract. She never sees the 10 lakh or 6 lakh contracts above her, because they never reach her node.",
+      "caption": "Priya sees her ₹3.5 lakh contract, never the ones above her"
+    },
+    {
+      "id": "accept",
+      "voice": "The retailer accepts the work. In about a second, AcmeIT accepts the agency's work, and the agency accepts Priya's, each on its own node.",
+      "caption": "One acceptance cascades down the chain, node by node"
+    },
+    {
+      "id": "clocks",
+      "voice": "Every tier now has its own 45-day clock, and its own due date. Nobody waited for an email.",
+      "caption": "Every tier gets its own 45-day clock and due date"
+    },
+    {
+      "id": "pay",
+      "voice": "Each firm pays once it has been paid. The demo uses a test token. In production, banks move the money, and Canton holds the proof.",
+      "caption": "Each firm pays once it's paid. Test token here, banks in production"
+    },
+    {
+      "id": "privacy",
+      "voice": "The privacy check reads everything that reached each of the five nodes. Each subcontract sits on exactly its two firms' nodes, and was never received anywhere else.",
+      "caption": "Privacy check: each subcontract is only on its two firms' nodes"
+    },
+    {
+      "id": "history",
+      "voice": "Every firm gets its own timestamped history, with ledger transaction ids, ready for its accountant.",
+      "caption": "Per-firm history with ledger transaction ids, as CSV"
+    },
+    {
+      "id": "end",
+      "voice": "Sluice. Built on Canton, for HackCanton Season 4. Test token, not tax advice, no invented users.",
+      "caption": ""
+    }
+  ]
+}

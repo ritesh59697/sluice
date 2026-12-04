@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Re-renders docs/video/sluice-demo.mp4 from the live app.
+# Needs: the network, API and UI running (see docs/video-script.md), macOS `say`, ffmpeg, and `npm install` here.
+# Override any setting with env vars, e.g. VOICE="Daniel (English (UK))" RATE=170 ./render.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+UI_PORT="$(grep -E '^UI_PORT=' "$REPO_ROOT/app/.env" | cut -d= -f2)"
+export UI_URL="${UI_URL:-http://localhost:$UI_PORT}"
+export REPO_URL="${REPO_URL:-$(git remote get-url origin | sed -E 's#\.git$##; s#^git@github.com:#https://github.com/#')}"
+export OUT_DIR="${OUT_DIR:-$PWD/out}"
+export OUT_FILE="${OUT_FILE:-$PWD/sluice-demo.mp4}"
+export VIEW_W="${VIEW_W:-1440}" VIEW_H="${VIEW_H:-810}"   # recorded at the script's 1440 width...
+export OUT_W="${OUT_W:-1920}" OUT_H="${OUT_H:-1080}"      # ...and scaled to 1080p
+export FPS="${FPS:-30}" LEAD_MS="${LEAD_MS:-400}" TAIL_MS="${TAIL_MS:-900}"
+VOICE="${VOICE:-Samantha}"
+RATE="${RATE:-172}"
+
+curl -fsS "$UI_URL/api/meta" >/dev/null || { echo "Sluice API not reachable through $UI_URL" >&2; exit 1; }
+
+mkdir -p "$OUT_DIR/audio"
+echo "Narration: $VOICE at $RATE wpm"
+node -e '
+  const { scenes } = JSON.parse(require("fs").readFileSync("scenes.json", "utf8"));
+  for (const s of scenes) console.log(s.id + "\t" + s.voice);
+' | while IFS=$'\t' read -r id text; do
+  say -v "$VOICE" -r "$RATE" -o "$OUT_DIR/audio/$id.aiff" "$text"
+done
+node -e '
+  const { execFileSync } = require("child_process");
+  const { scenes } = JSON.parse(require("fs").readFileSync("scenes.json", "utf8"));
+  const d = {};
+  for (const s of scenes) d[s.id] = Number(execFileSync("ffprobe", ["-v","error","-show_entries","format=duration","-of","csv=p=0", process.env.OUT_DIR + "/audio/" + s.id + ".aiff"]).toString());
+  require("fs").writeFileSync(process.env.OUT_DIR + "/audio/durations.json", JSON.stringify(d, null, 2));
+'
+
+echo "Recording the live app at $UI_URL"
+node record.mjs
+echo "Merging"
+node merge.mjs
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT_FILE" | xargs printf "Wrote $OUT_FILE (%.1fs)\n"

@@ -21,3 +21,5 @@ Before recording: `npm run network`, `npm run api`, `npm run dev` in `ui/`, open
 
 - Keep the cursor still between clicks; the cascade is the moment, give it two clear seconds.
 - Don't fast-forward time. The late case is in the Daml tests; mention it only if asked.
+
+- To re-render the narrated video from the live app: `cd docs/video && npm install && npx playwright install chromium && ./render.sh` (writes `docs/video/sluice-demo.mp4`, gitignored; narration lines live in `docs/video/scenes.json`).

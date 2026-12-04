@@ -1,0 +1,11 @@
+{
+  "name": "sluice-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "./render.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
