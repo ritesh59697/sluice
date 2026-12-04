@@ -10,9 +10,22 @@ Built on Canton (Daml) for HackCanton Season 4, RWA & Business Workflows track. 
 
 ## The problem
 
-Indian IT work flows down chains: a US retailer pays an Indian IT firm, which pays a small agency, which pays a freelancer. Under Indian law, agreed payment terms to a registered micro or small supplier can't exceed **45 days from accepting its work** (MSMED Act s.15). Paying later adds compound interest at three times the RBI bank rate (s.16), and a sum still overdue and unpaid on 31 March isn't tax-deductible that year (Income-tax Act 2025 s.37(2)(g), formerly 43B(h)).
+About **₹8.1 lakh crore** is stuck in delayed payments to Indian small businesses ([Economic Survey estimate, reported 2026](https://www.businesstoday.in/industry/story/rs-81-lakh-crore-stuck-in-dues-msme-growth-hinges-on-dispute-reform-warns-white-paper-518307-2026-02-27)). By December 2025, small firms had filed **2,56,892 delayed-payment cases** worth **₹55,244 crore** on the government's MSME Samadhaan portal ([Crisil, via PSU Watch](https://psuwatch.com/newsupdates/msme-bill-could-be-an-ibc-moment-for-small-enterprises-facing-payment-delays-report)). In August 2026, Parliament passed the MSMED (Amendment) Bill to speed up recovery ([report](https://www.newkerala.com/news/a/parliament-passes-msme-amendment-bill-reforms-aim-address-928.htm)).
+
+Indian IT work flows down chains: a US retailer pays an Indian IT firm, which pays a small agency, which pays a freelancer. Under Indian law, agreed payment terms to a registered micro or small supplier can't exceed **45 days from accepting its work** (MSMED Act s.15). Paying later adds compound interest at three times the RBI bank rate (s.16), and a sum still overdue and unpaid on 31 March isn't tax-deductible that year (Income-tax Act 2025 s.37(2)(g), formerly 43B(h); [Rajya Sabha reply, 21 July 2026](https://a2ztaxcorp.net/wp-content/uploads/2026/07/RS-SECTION-43BH-OF-THE-INCOME-TAX-ACT-21.07.2026.pdf)).
 
 The client's sign-off rarely reaches the bottom of the chain on time. And no tier will share its contract to fix that, because the contract shows its margin.
+
+## Judges: start here
+
+| Path | Time | What you need | What you'll see |
+|---|---|---|---|
+| **A. Read** | 2 min | Nothing | The screenshot above, then [How the privacy holds](#how-the-privacy-holds) with the real privacy-check output from 5 nodes |
+| **B. Business case** | 5 min | Nothing | The [one-page brief](docs/brief.md) (ICP, who pays, why Canton), [validation](docs/validation.md), [go-to-market](docs/gtm.md) and the [pilot plan](docs/pilot-plan.md) |
+| **C. Contract tests** | 5 min | Daml SDK (`dpm`) 3.7 | `dpm build --all`, then `dpm test` in `daml/sluice-tests`: cascade, privacy at every stage, late payment, 8 guard cases |
+| **D. Full demo** | 15 min | Daml SDK, Java 17+, Node 22+ | 5 Canton nodes on your machine, the four-pane screen, the cascade, payments and the privacy check. Steps in [Run it](#run-it) |
+
+**In the demo you are four firms at once.** RetailCo (the client) accepts AcmeIT's work. AcmeIT (the IT firm) and PixelStudio (the agency) accept their suppliers' work automatically, on their own nodes. Priya (a freelance developer) sees her own clock start. Then each firm pays once it has been paid. No login.
 
 ## What Sluice does
 
