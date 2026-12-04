@@ -12,7 +12,6 @@
 .h2 { font-size: var(--text-3xl); max-width: 20ch; }
 .display-dim { color: color-mix(in oklab, var(--text), transparent 42%); }
 .lede { font-size: var(--text-lg); line-height: 1.5; color: var(--muted); max-width: 58ch; text-wrap: pretty; }
-.btn-lg { font-size: var(--text-md); padding: calc(var(--space) * 3) calc(var(--space) * 5); }
 
 /* Hero */
 .hero {
@@ -72,18 +71,19 @@
   padding: calc(var(--space) * 3.5) calc(var(--space) * 4.5);
   border-radius: var(--r-panel);
   background: var(--band); color: var(--band-text); box-shadow: var(--shadow-float);
+  border: var(--border) solid var(--band-rule);
   opacity: 0; transform: translateY(calc(var(--space) * 2));
   transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease);
 }
 .toast-in { opacity: 1; transform: none; }
-.toast svg.lucide { width: var(--icon-md); height: var(--icon-md); color: var(--ok-soft); margin-top: var(--hair); }
+.toast svg.lucide { width: var(--icon-md); height: var(--icon-md); color: var(--band-ok); margin-top: var(--hair); }
 .toast-title { font-weight: 500; }
 .toast-title code { color: var(--band-text); }
 .toast-sub { font-size: var(--text-xs); color: var(--band-muted); }
 .toast-sub code { color: var(--band-text); font-size: var(--text-2xs); }
 
 /* Dark band */
-.band { background: var(--band); color: var(--band-text); padding: calc(var(--space) * 12) 0; }
+.band { background: var(--band); color: var(--band-text); border-block: var(--border) solid var(--band-rule); padding: calc(var(--space) * 12) 0; }
 .band-inner { display: grid; gap: calc(var(--space) * 5); }
 .band-label { color: var(--band-muted); }
 .band-list {

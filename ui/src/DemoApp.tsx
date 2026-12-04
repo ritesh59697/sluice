@@ -87,13 +87,13 @@ export function DemoApp() {
 
         {meta && !meta.runId && (
           <section className="state-panel">
-            <p className="eyebrow">Step 1 of 1</p>
+            <p className="eyebrow">Get started</p>
             <h2>No chain on the network yet</h2>
             <p className="muted">
               Setting up gives each firm a party on its own node, signs the three subcontracts between them, and funds the end client
               with the demo payment token.
             </p>
-            <button type="button" className="btn btn-primary btn-cta" onClick={setup} disabled={settingUp}>
+            <button type="button" className="btn btn-primary btn-lg" onClick={setup} disabled={settingUp}>
               {settingUp ? "Setting up the chain…" : "Set up the demo chain"}
             </button>
           </section>

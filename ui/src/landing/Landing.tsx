@@ -49,7 +49,7 @@ function Hero() {
         </h1>
         <p className="lede">
           Sluice turns one client acceptance into back-to-back acceptances down the subcontract chain, each on its own Canton node,
-          each starting its own {scenario.statutoryMaxDays}-day payment clock. No firm ever sees another firm's contract.
+          each starting its own payment clock. No firm ever sees another firm's contract.
         </p>
         <div className="cta-row">
           <CtaLink href={site.appPath}>Open the demo</CtaLink>

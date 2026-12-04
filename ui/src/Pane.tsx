@@ -134,7 +134,7 @@ export function Pane({ meta, pane, isRoot, onChanged }: { meta: Meta; pane: Pane
         <div className="banner banner-error" role="alert">
           <AlertTriangle aria-hidden />
           <div>
-            <p>Can't read node {pane.node}</p>
+            <p>Problem on node {pane.node}</p>
             <p className="banner-detail">{error}</p>
           </div>
           <button type="button" className="btn btn-ghost btn-small" onClick={() => void load()}>
