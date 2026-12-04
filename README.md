@@ -6,6 +6,8 @@ Built on Canton (Daml) for HackCanton Season 4, RWA & Business Workflows track. 
 
 ![Four firms, four nodes: the client has accepted, and every tier's payment clock has started](docs/demo-accepted.png)
 
+**[Watch the 2-minute demo video](https://youtu.be/Y0TQMM9yUeg)**: the real app on a live 5-node Canton network.
+
 ## The problem
 
 Indian IT work flows down chains: a US retailer pays an Indian IT firm, which pays a small agency, which pays a freelancer. Under Indian law, agreed payment terms to a registered micro or small supplier can't exceed **45 days from accepting its work** (MSMED Act s.15). Paying later adds compound interest at three times the RBI bank rate (s.16), and a sum still overdue and unpaid on 31 March isn't tax-deductible that year (Income-tax Act 2025 s.37(2)(g), formerly 43B(h)).
