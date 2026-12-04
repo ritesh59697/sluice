@@ -2,7 +2,7 @@
 
 Recorded from the real app on the 5-node local network. Every caption doubles as the voiceover line, so the video works with or without a voice.
 
-Before recording: `npm run network`, `npm run api`, `npm run dev` in `ui/`, click **New chain**, browser at 1440×900, light mode.
+Before recording: `npm run network`, `npm run api`, `npm run dev` in `ui/`, open `/app` on the UI port (the landing page is at `/`), click **New chain**, browser at 1440×900, light mode.
 
 | Time | Screen | Caption / voiceover |
 |---|---|---|
