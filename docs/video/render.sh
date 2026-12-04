@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Re-renders docs/video/sluice-demo.mp4 from the live app.
 # Needs: the network, API and UI running (see docs/video-script.md), macOS `say`, ffmpeg, and `npm install` here.
-# Override any setting with env vars, e.g. VOICE="Daniel (English (UK))" RATE=170 ./render.sh
+# Narration: ElevenLabs by default (settings in voice.json; key from ELEVENLABS_API_KEY or the file named by
+# ELEVENLABS_ENV_FILE, default ~/.config/elevenlabs.env). NARRATOR=say uses macOS say instead (VOICE, RATE).
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO_ROOT="$(git rev-parse --show-toplevel)"
@@ -14,26 +15,32 @@ export OUT_FILE="${OUT_FILE:-$PWD/sluice-demo.mp4}"
 export VIEW_W="${VIEW_W:-1440}" VIEW_H="${VIEW_H:-810}"   # recorded at the script's 1440 width...
 export OUT_W="${OUT_W:-1920}" OUT_H="${OUT_H:-1080}"      # ...and scaled to 1080p
 export FPS="${FPS:-30}" LEAD_MS="${LEAD_MS:-400}" TAIL_MS="${TAIL_MS:-900}"
-VOICE="${VOICE:-Samantha}"
-RATE="${RATE:-172}"
+NARRATOR="${NARRATOR:-elevenlabs}"
+export ELEVENLABS_ENV_FILE="${ELEVENLABS_ENV_FILE:-$HOME/.config/elevenlabs.env}"
 
 curl -fsS "$UI_URL/api/meta" >/dev/null || { echo "Sluice API not reachable through $UI_URL" >&2; exit 1; }
 
 mkdir -p "$OUT_DIR/audio"
-echo "Narration: $VOICE at $RATE wpm"
-node -e '
-  const { scenes } = JSON.parse(require("fs").readFileSync("scenes.json", "utf8"));
-  for (const s of scenes) console.log(s.id + "\t" + s.voice);
-' | while IFS=$'\t' read -r id text; do
-  say -v "$VOICE" -r "$RATE" -o "$OUT_DIR/audio/$id.aiff" "$text"
-done
-node -e '
-  const { execFileSync } = require("child_process");
-  const { scenes } = JSON.parse(require("fs").readFileSync("scenes.json", "utf8"));
-  const d = {};
-  for (const s of scenes) d[s.id] = Number(execFileSync("ffprobe", ["-v","error","-show_entries","format=duration","-of","csv=p=0", process.env.OUT_DIR + "/audio/" + s.id + ".aiff"]).toString());
-  require("fs").writeFileSync(process.env.OUT_DIR + "/audio/durations.json", JSON.stringify(d, null, 2));
-'
+if [ "$NARRATOR" = "elevenlabs" ]; then
+  echo "Narration: ElevenLabs ($(node -p 'require("./voice.json").voiceName'))"
+  python3 voice.py
+else
+  VOICE="${VOICE:-Samantha}" RATE="${RATE:-172}"
+  echo "Narration: macOS say, $VOICE at $RATE wpm"
+  node -e '
+    const { scenes } = JSON.parse(require("fs").readFileSync("scenes.json", "utf8"));
+    for (const s of scenes) console.log(s.id + "\t" + s.voice);
+  ' | while IFS=$'\t' read -r id text; do
+    say -v "$VOICE" -r "$RATE" -o "$OUT_DIR/audio/$id.wav" --file-format=WAVE --data-format=LEI16@48000 "$text"
+  done
+  node -e '
+    const { execFileSync } = require("child_process");
+    const { scenes } = JSON.parse(require("fs").readFileSync("scenes.json", "utf8"));
+    const d = {};
+    for (const s of scenes) d[s.id] = Number(execFileSync("ffprobe", ["-v","error","-show_entries","format=duration","-of","csv=p=0", process.env.OUT_DIR + "/audio/" + s.id + ".wav"]).toString());
+    require("fs").writeFileSync(process.env.OUT_DIR + "/audio/durations.json", JSON.stringify(d, null, 2));
+  '
+fi
 
 echo "Recording the live app at $UI_URL"
 node record.mjs

@@ -15,7 +15,7 @@ const end = timeline.at(-1).end;
 const args = ["-y", "-v", "error", "-ss", String(t0), "-to", String(end), "-i", join(OUT, "screen.webm")];
 const mix = [];
 timeline.forEach((s, i) => {
-  args.push("-i", join(OUT, "audio", `${s.id}.aiff`));
+  args.push("-i", join(OUT, "audio", `${s.id}.wav`));
   const ms = Math.round((s.start - t0) * 1000 + lead);
   mix.push(`[${i + 1}:a]aresample=48000,adelay=${ms}:all=1[a${i}]`);
 });
