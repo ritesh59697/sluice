@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Re-renders docs/video/sluice-demo.mp4 from the live app.
 # Needs: the network, API and UI running (see docs/video-script.md), macOS `say`, ffmpeg, and `npm install` here.
-# Narration: ElevenLabs by default (settings in voice.json; key from ELEVENLABS_API_KEY or the file named by
-# ELEVENLABS_ENV_FILE, default ~/.config/elevenlabs.env). NARRATOR=say uses macOS say instead (VOICE, RATE).
+# Narration: voice.py with the engine in voice.json (kokoro runs locally; first set up its venv:
+#   python3.11 -m venv .venv && .venv/bin/pip install kokoro soundfile && brew install espeak-ng).
+# For elevenlabs the key comes from ELEVENLABS_API_KEY or the file named by ELEVENLABS_ENV_FILE
+# (default ~/.config/elevenlabs.env). NARRATOR=say uses macOS say instead (VOICE, RATE).
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO_ROOT="$(git rev-parse --show-toplevel)"
@@ -14,16 +16,19 @@ export OUT_DIR="${OUT_DIR:-$PWD/out}"
 export OUT_FILE="${OUT_FILE:-$PWD/sluice-demo.mp4}"
 export VIEW_W="${VIEW_W:-1440}" VIEW_H="${VIEW_H:-810}"   # recorded at the script's 1440 width...
 export OUT_W="${OUT_W:-1920}" OUT_H="${OUT_H:-1080}"      # ...and scaled to 1080p
+export LOUDNESS_LUFS="${LOUDNESS_LUFS:--16}"
 export FPS="${FPS:-30}" LEAD_MS="${LEAD_MS:-400}" TAIL_MS="${TAIL_MS:-900}"
-NARRATOR="${NARRATOR:-elevenlabs}"
+NARRATOR="${NARRATOR:-voice.py}"
 export ELEVENLABS_ENV_FILE="${ELEVENLABS_ENV_FILE:-$HOME/.config/elevenlabs.env}"
 
 curl -fsS "$UI_URL/api/meta" >/dev/null || { echo "Sluice API not reachable through $UI_URL" >&2; exit 1; }
 
 mkdir -p "$OUT_DIR/audio"
-if [ "$NARRATOR" = "elevenlabs" ]; then
-  echo "Narration: ElevenLabs ($(node -p 'require("./voice.json").voiceName'))"
-  python3 voice.py
+if [ "$NARRATOR" = "voice.py" ]; then
+  PY="python3"; [ -x .venv/bin/python ] && PY=".venv/bin/python"
+  echo "Narration: $(node -p 'const v=require("./voice.json"); v.engine + " (" + (v[v.engine].voice || v[v.engine].voiceName) + ")"')"
+  "$PY" voice.py 2>&1 | grep -vE "Warning|warn\(|super\(\).__init__|WeightNorm" || true
+  [ -s "$OUT_DIR/audio/durations.json" ] || { echo "Narration failed" >&2; exit 1; }
 else
   VOICE="${VOICE:-Samantha}" RATE="${RATE:-172}"
   echo "Narration: macOS say, $VOICE at $RATE wpm"

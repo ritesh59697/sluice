@@ -1,6 +1,6 @@
 // Lays each scene's narration over the recording at the scene's start time, trims the
 // pre-roll, scales to the output size and writes H.264/AAC.
-// Inputs (env, set by render.sh): OUT_DIR, OUT_FILE, OUT_W, OUT_H, FPS, LEAD_MS.
+// Inputs (env, set by render.sh): OUT_DIR, OUT_FILE, OUT_W, OUT_H, FPS, LEAD_MS, LOUDNESS_LUFS.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -22,7 +22,7 @@ timeline.forEach((s, i) => {
 const filter = [
   `[0:v]scale=${env("OUT_W")}:${env("OUT_H")}:flags=lanczos,fps=${env("FPS")},format=yuv420p[v]`,
   ...mix,
-  `${timeline.map((_, i) => `[a${i}]`).join("")}amix=inputs=${timeline.length}:normalize=0,apad,atrim=0:${(end - t0).toFixed(3)}[a]`,
+  `${timeline.map((_, i) => `[a${i}]`).join("")}amix=inputs=${timeline.length}:normalize=0,loudnorm=I=${env("LOUDNESS_LUFS")}:TP=-1.5:LRA=11,aresample=48000,apad,atrim=0:${(end - t0).toFixed(3)}[a]`,
 ];
 args.push("-filter_complex", filter.join(";"), "-map", "[v]", "-map", "[a]",
   "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
