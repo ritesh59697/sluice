@@ -10,6 +10,8 @@ export default defineConfig(({ mode }) => {
     server: {
       port: Number(env.UI_PORT),
       strictPort: true,
+      // The landing page reads the demo scenario and network from ../data.
+      fs: { allow: [".."] },
       proxy: { "/api": `http://localhost:${env.API_PORT}` },
     },
   };

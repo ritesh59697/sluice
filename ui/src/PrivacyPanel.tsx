@@ -33,7 +33,7 @@ export function PrivacyPanel({ meta }: { meta: Meta }) {
               : "Reads every transaction each party was sent and looks for contracts or amounts it isn't part of."}
           </p>
         </div>
-        <button type="button" className="btn btn-secondary" onClick={run} disabled={running}>
+        <button type="button" className="btn btn-ink" onClick={run} disabled={running}>
           {running ? "Reading every node…" : result ? "Run again" : "Run privacy check"}
         </button>
       </div>
@@ -43,7 +43,7 @@ export function PrivacyPanel({ meta }: { meta: Meta }) {
       {result && (
         <>
           <p className={`verdict ${leaks ? "verdict-bad" : "verdict-ok"}`}>
-            {leaks ? <ShieldAlert size={16} aria-hidden /> : <ShieldCheck size={16} aria-hidden />}
+            {leaks ? <ShieldAlert aria-hidden /> : <ShieldCheck aria-hidden />}
             {leaks ? `${leaks} problem(s) found` : "No firm received anything it isn't party to"}
           </p>
           <div className="table-wrap">

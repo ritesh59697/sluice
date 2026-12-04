@@ -98,3 +98,7 @@ export function shortDate(iso: string): string {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const daysBetween = (fromIso: string, to: Date) => Math.floor((to.getTime() - new Date(fromIso).getTime()) / DAY_MS);
+
+/** Ledger ids are long hex strings; show a fixed-length prefix, the full id goes in a title. */
+export const ID_PREFIX = 12;
+export const shortId = (id: string) => id.slice(0, ID_PREFIX);
